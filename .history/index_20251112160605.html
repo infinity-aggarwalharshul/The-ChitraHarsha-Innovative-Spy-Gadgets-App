@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The ChitraHarsha Āgama - Green Spy-Tech</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Load Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #0a0e1a; /* Dark blue-black */
+        color: #e0e0e0;
+      }
+      .nav-link {
+        @apply px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition-all;
+      }
+      .btn-primary {
+        @apply px-5 py-2.5 rounded-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-md;
+      }
+      .btn-secondary {
+        @apply px-5 py-2.5 rounded-lg font-semibold text-white bg-gray-600 hover:bg-gray-700 transition-all;
+      }
+      .btn-pro {
+        @apply px-4 py-2 rounded-lg font-semibold text-white bg-gradient-to-r from-teal-400 to-blue-500 hover:from-teal-500 hover:to-blue-600 transition-all shadow-lg animate-pulse-slow;
+      }
+      .hero-glow {
+        text-shadow: 0 0 10px rgba(59, 130, 246, 0.5),
+          0 0 20px rgba(59, 130, 246, 0.3);
+      }
+      .card {
+        @apply bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl shadow-xl border border-gray-700 hover:border-blue-500 transition-all duration-300;
+      }
+      .modal {
+        @apply hidden fixed inset-0 bg-black bg-opacity-75 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+      }
+      .modal-content {
+        @apply bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg p-6 border border-gray-700;
+      }
+      .tab {
+        @apply px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2;
+      }
+      .tab-active {
+        @apply border-blue-500 text-blue-400 bg-gray-800;
+      }
+      .tab-inactive {
+        @apply border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600;
+      }
+      .tab-content {
+        @apply hidden p-4 bg-gray-800 rounded-b-lg;
+      }
+      .tab-content.active {
+        @apply block;
+      }
+      .form-input {
+        @apply w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:outline-none;
+      }
+      @keyframes pulse-slow {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.9;
+          transform: scale(1.02);
+        }
+      }
+      .animate-pulse-slow {
+        animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+
+      .legal-tab {
+        @apply px-4 py-2.5 text-sm font-medium rounded-t-lg border-b-2;
+      }
+      .legal-tab-active {
+        @apply border-blue-500 text-blue-400 bg-gray-800;
+      }
+      .legal-tab-inactive {
+        @apply border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-600;
+      }
+      .legal-tab-content {
+        @apply hidden p-4 bg-gray-800 rounded-b-lg;
+      }
+      .legal-tab-content.active {
+        @apply block;
+      }
+      .legal-content h4 {
+        @apply font-semibold text-white text-lg mb-2 mt-4;
+      }
+      .legal-content p {
+        @apply text-gray-400 text-sm mb-4;
+      } /* Increased margin for readability */
+      .legal-content ul {
+        @apply list-disc list-inside text-gray-400 text-sm mb-4;
+      } /* Increased margin for readability */
+
+      /* Custom scrollbar for chat */
+      .chat-window::-webkit-scrollbar {
+        width: 6px;
+      }
+      .chat-window::-webkit-scrollbar-track {
+        background: #1f2937; /* gray-800 */
+      }
+      .chat-window::-webkit-scrollbar-thumb {
+        background: #4b5563; /* gray-600 */
+        border-radius: 3px;
+      }
+      .chat-window::-webkit-scrollbar-thumb:hover {
+        background: #6b7280; /* gray-500 */
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Header -->
+    <header
+      class="bg-gray-900/80 backdrop-blur-lg sticky top-0 z-40 border-b border-gray-800"
+    >
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center">
+            <span class="text-2xl font-bold text-white">
+              The ChitraHarsha <span class="text-blue-400">Āgama</span>
+            </span>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-4">
+              <a href="#home" class="nav-link">Home</a>
+              <a href="#gadgets" class="nav-link">Gadgets</a>
+              <a href="#green" class="nav-link">Green Initiative</a>
+              <a href="#tech" class="nav-link">R&D</a>
+              <a href="#careers" class="nav-link">Careers</a>
+              <a href="#contact" class="nav-link">Contact</a>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <button id="pro-btn" class="btn-pro text-sm">Go Pro</button>
+            <button id="login-btn" class="btn-secondary text-sm">
+              Login / Register
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="py-24 sm:py-32"
+        style="
+          background-image: radial-gradient(
+            circle at top,
+            rgba(14, 165, 233, 0.1),
+            transparent 40%
+          );
+        "
+      >
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <h1 class="text-4xl sm:text-6xl font-extrabold text-white hero-glow">
+            The Future of Intelligence. Sustainably.
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-gray-300">
+            Hi-Tech, All-Rounder Spy Gadgets.
+            <span class="text-blue-300 font-semibold">Made in India.</span>
+            Powered by
+            <span class="text-green-300 font-semibold">Green Resources.</span>
+          </p>
+          <p class="mt-4 text-sm text-gray-500">
+            Fully compliant with all Indian Government rules, regulations, and
+            policies.
+          </p>
+          <div class="mt-10 flex items-center justify-center gap-x-6">
+            <a href="#gadgets" class="btn-primary">Explore Gadgets</a>
+            <a
+              href="#tech"
+              class="font-semibold leading-6 text-gray-300 hover:text-white"
+              >Learn more <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Gadgets Showcase -->
+      <section id="gadgets" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="text-3xl font-bold text-center text-white">
+            Innovative Green Spy-Tech
+          </h2>
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Gadget Card 1 -->
+            <div class="card">
+              <img
+                src="https://placehold.co/600x400/1f2937/93c5fd?text=Kamala+Drone"
+                alt="Kamala Drone"
+                class="rounded-lg w-full h-48 object-cover mb-4"
+              />
+              <h3 class="text-2xl font-semibold text-white">
+                "Kamala" (Lotus) Drone
+              </h3>
+              <p class="mt-2 text-gray-400">
+                Bio-composite body, solar-powered, advanced NLP for audio
+                surveillance. Silent, sustainable, and smart.
+              </p>
+              <button class="mt-4 text-blue-400 font-medium">Learn More</button>
+            </div>
+            <!-- Gadget Card 2 -->
+            <div class="card">
+              <img
+                src="https://placehold.co/600x400/1f2937/a7f3d0?text=Vidyut+Node"
+                alt="Vidyut Data Node"
+                class="rounded-lg w-full h-48 object-cover mb-4"
+              />
+              <h3 class="text-2xl font-semibold text-white">
+                "Vidyut" (Lightning) Node
+              </h3>
+              <p class="mt-2 text-gray-400">
+                Quantum-encrypted data transfer running on recycled-material
+                batteries. Secured by our high-level blockchain.
+              </p>
+              <button class="mt-4 text-blue-400 font-medium">Learn More</button>
+            </div>
+            <!-- Gadget Card 3 -->
+            <div class="card">
+              <img
+                src="https://placehold.co/600x400/1f2937/fde68a?text=Sūkṣma+Lens"
+                alt="Sūkṣma Lens"
+                class="rounded-lg w-full h-48 object-cover mb-4"
+              />
+              <h3 class="text-2xl font-semibold text-white">
+                "Sūkṣma" (Subtle) Lens
+              </h3>
+              <p class="mt-2 text-gray-400">
+                Our innovative AI image scanner, built into a biodegradable
+                casing. Real-time analysis, just like Google Lens, but for pros.
+              </p>
+              <button class="mt-4 text-blue-400 font-medium">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technology & AI Section -->
+      <section id="tech" class="py-20 bg-gray-900/50">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+        >
+          <!-- Tech Stack -->
+          <div>
+            <h2 class="text-3xl font-bold text-white">
+              The ChitraHarsha Tech Core
+            </h2>
+            <p class="mt-4 text-gray-400">
+              We integrate next-gen tech, prioritizing security, scalability,
+              and national compliance.
+            </p>
+            <ul class="mt-8 space-y-6">
+              <li class="flex items-start">
+                <i
+                  data-lucide="brain-circuit"
+                  class="w-6 h-6 text-blue-400 mr-4 flex-shrink-0 mt-1"
+                ></i>
+                <div>
+                  <h4 class="text-lg font-semibold text-white">
+                    Advanced AI, ML, & NLP
+                  </h4>
+                  <p class="text-gray-400">
+                    Powering everything from our interactive assistants to our
+                    device's autonomous surveillance logic.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i
+                  data-lucide="shield-check"
+                  class="w-6 h-6 text-green-400 mr-4 flex-shrink-0 mt-1"
+                ></i>
+                <div>
+                  <h4 class="text-lg font-semibold text-white">
+                    Quantum-Level Security
+                  </h4>
+                  <p class="text-gray-400">
+                    High-level security with blockchain encryption, continuous
+                    dark web monitoring, active malware/phishing protection, and
+                    Passkey auth.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <i
+                  data-lucide="database"
+                  class="w-6 h-6 text-teal-400 mr-4 flex-shrink-0 mt-1"
+                ></i>
+                <div>
+                  <h4 class="text-lg font-semibold text-white">
+                    Indian Cloud & Scalable DB
+                  </h4>
+                  <p class="text-gray-400">
+                    Hosted on secure Indian Government-based Cloud
+                    Infrastructure with Google BigQuery & high-scale SQL
+                    support.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive AI Demo -->
+          <div class="card">
+            <h3 class="text-2xl font-semibold text-white mb-4">
+              Chat with Āgama AI
+            </h3>
+            <div
+              id="chat-window"
+              class="chat-window h-72 overflow-y-auto bg-gray-800 rounded-lg p-4 space-y-4"
+            >
+              <div class="flex">
+                <span
+                  class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-sm mr-2"
+                  >AI</span
+                >
+                <div class="bg-gray-700 rounded-lg p-3 max-w-xs">
+                  <p class="text-sm">
+                    Welcome. How can I assist you with our green-tech solutions
+                    today? (This is a mock-up of our innovative live chat
+                    feature).
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex">
+              <input
+                type="text"
+                id="chat-input"
+                class="form-input rounded-r-none"
+                placeholder="Ask about the Kamala Drone..."
+              />
+              <button id="chat-send" class="btn-primary rounded-l-none">
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Careers Section -->
+      <section id="careers" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <h2 class="text-3xl font-bold text-white">Join Our Mission</h2>
+          <p class="mt-4 text-lg text-gray-300">
+            We are hiring for multiple departments, including R&D, Data Science,
+            Finance, and HR. Be part of the "Made in India" green-tech
+            revolution.
+          </p>
+          <p class="mt-4 text-sm text-gray-500">
+            Our system features a Virtual Interview process for registered
+            applicants.
+          </p>
+          <button id="register-job-btn" class="mt-8 btn-primary">
+            Register for a Job Role
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Currency Monitoring Section -->
+      <section id="tools" class="py-20 bg-gray-900/50">
+        <div class="max-w-4xl mx-auto px-4">
+          <h2 class="text-3xl font-bold text-center text-white">
+            Platform Tools
+          </h2>
+          <div class="mt-10 card max-w-lg mx-auto">
+            <h3 class="text-xl font-semibold text-white">
+              Live Currency Conversion
+            </h3>
+            <p class="text-sm text-gray-400 mb-4">
+              Live tracking & conversion for CHC, INR, and global currencies.
+            </p>
+            <div class="flex items-center space-x-2">
+              <input type="number" value="1" class="form-input w-1/3" />
+              <select class="form-input">
+                <option>CHC</option>
+                <option>BTC</option>
+                <option>INR</option>
+                <option>USD</option>
+              </select>
+              <span class="text-xl font-bold text-white">=</span>
+              <input
+                type="text"
+                value="3,450.20"
+                class="form-input w-1/3"
+                readonly
+              />
+              <select class="form-input">
+                <option>INR</option>
+                <option>USD</option>
+                <option>CHC</option>
+              </select>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 text-center">
+              Mock data. Simulating live API feed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        id="contact"
+        class="bg-gray-900 border-t border-gray-800 pt-16 pb-8"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <h3 class="text-xl font-semibold text-white">Get in Touch</h3>
+              <p class="mt-2 text-gray-400">
+                Contact us for commercial inquiries or support.
+              </p>
+              <form class="mt-4 space-y-4">
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  class="form-input"
+                />
+                <textarea
+                  placeholder="Your Message"
+                  class="form-input"
+                  rows="3"
+                ></textarea>
+                <button type="submit" class="btn-primary w-full">
+                  Send Message
+                </button>
+              </form>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-white">Quick Links</h3>
+              <ul class="mt-4 space-y-2">
+                <li>
+                  <a
+                    href="#"
+                    id="faq-link"
+                    class="text-gray-400 hover:text-white"
+                    >FAQs</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    id="privacy-link"
+                    class="text-gray-400 hover:text-white"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    id="terms-link"
+                    class="text-gray-400 hover:text-white"
+                    >Terms & Conditions</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="mt-12 border-t border-gray-700 pt-8 text-center">
+            <p class="text-gray-500">
+              &copy; 2025 The ChitraHarshaVPK Ventures. All rights reserved.
+              Made in India.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Modal: Login / Register -->
+    <div id="login-modal" class="modal">
+      <div class="modal-content max-w-2xl">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">
+            ChitraHarshaVPK Ventures Portal
+          </h2>
+          <button id="close-login-modal" class="text-gray-400 hover:text-white">
+            &times;
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="border-b border-gray-700">
+          <nav class="flex -mb-px" aria-label="Tabs">
+            <button class="tab tab-active" data-tab="new-user">New User</button>
+            <button class="tab tab-inactive" data-tab="job-role">
+              Job Role
+            </button>
+            <button class="tab tab-inactive" data-tab="company-login">
+              Company Login
+            </button>
+            <button class="tab tab-inactive" data-tab="social-login">
+              Content & Socials
+            </button>
+            <button class="tab tab-inactive" data-tab="admin-login">
+              Admin
+            </button>
+          </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="mt-4">
+          <!-- New User Tab -->
+          <div id="tab-new-user" class="tab-content active">
+            <p class="text-sm text-gray-400 mb-4">
+              Register for a new user account. This will create your Virtual ID
+              Card.
+            </p>
+            <form class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  class="form-input"
+                />
+                <input
+                  type="tel"
+                  placeholder="Mobile Number"
+                  class="form-input"
+                />
+              </div>
+              <input
+                type="password"
+                placeholder="Create Password"
+                class="form-input"
+              />
+              <input
+                type="text"
+                placeholder="Address / Street"
+                class="form-input"
+              />
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" placeholder="City" class="form-input" />
+                <input type="text" placeholder="State" class="form-input" />
+                <input type="text" placeholder="Pin Code" class="form-input" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  placeholder="Aadhaar / PAN Number"
+                  class="form-input"
+                />
+                <input
+                  type="text"
+                  placeholder="Bank Account Number"
+                  class="form-input"
+                />
+              </div>
+              <input
+                type="text"
+                placeholder="Bank IFSC Code"
+                class="form-input"
+              />
+              <div class="flex items-center space-x-3">
+                <input type="text" placeholder="Enter OTP" class="form-input" />
+                <button type="button" class="btn-secondary whitespace-nowrap">
+                  Get OTP
+                </button>
+              </div>
+              <button
+                type="button"
+                id="register-btn-final"
+                class="btn-primary w-full"
+              >
+                Register & Create Virtual ID
+              </button>
+            </form>
+          </div>
+
+          <!-- Job Role Tab -->
+          <div id="tab-job-role" class="tab-content">
+            <p class="text-sm text-gray-400 mb-4">
+              Register to apply for a job. This requires a verified Virtual ID.
+              If you don't have one, please use the 'New User' tab first.
+            </p>
+            <form class="space-y-3">
+              <input
+                type="text"
+                placeholder="Virtual ID Card Name"
+                class="form-input"
+              />
+              <input type="password" placeholder="Passkey" class="form-input" />
+              <select class="form-input">
+                <option value="">Select Department...</option>
+                <option value="hr">HR Department</option>
+                <option value="finance">Finance Department</option>
+                <option value="ceo">CEO Department</option>
+                <option value="brainstorming">Brainstorming Sessions</option>
+                <option value="data_analyst">Data Analyst</option>
+                <option value="data_scientist">Data Scientist</option>
+                <option value="research">Research & Development</option>
+                <option value="shareholders">Shareholders Department</option>
+                <option value="meeting_rooms">Meeting Rooms Department</option>
+                <option value="cctv">CCTV Monitoring</option>
+                <option value="design">Interior Designer</option>
+                <option value="transport">Transport Department</option>
+                <option value="emergency">Emergency Conditions</option>
+                <option value="cleaning">Cleaning Staff</option>
+                <option value="extra">Extra</option>
+              </select>
+              <button type="button" class="btn-primary w-full">
+                Apply for Role
+              </button>
+            </form>
+          </div>
+
+          <!-- Company Login Tab -->
+          <div id="tab-company-login" class="tab-content">
+            <p class="text-sm text-gray-400 mb-4">
+              Login for existing ChitraHarshaVPK Ventures employees.
+            </p>
+            <form class="space-y-3">
+              <input
+                type="text"
+                placeholder="Virtual ID Card Name"
+                class="form-input"
+              />
+              <input type="password" placeholder="Passkey" class="form-input" />
+              <button type="button" class="btn-primary w-full">Login</button>
+            </form>
+          </div>
+
+          <!-- Content & Socials Login Tab -->
+          <div id="tab-social-login" class="tab-content">
+            <p class="text-sm text-gray-400 mb-4">
+              Specialized login for content creators and social media
+              management.
+            </p>
+            <form class="space-y-3">
+              <input
+                type="text"
+                placeholder="Username (Email/Mobile)"
+                class="form-input"
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                class="form-input"
+              />
+              <input type="password" placeholder="Passkey" class="form-input" />
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <button type="button" class="btn-secondary w-full">
+                  Content Creation Login
+                </button>
+                <button type="button" class="btn-secondary w-full">
+                  Social Page Login
+                </button>
+                <button type="button" class="btn-secondary w-full">
+                  YouTube Login
+                </button>
+                <button type="button" class="btn-secondary w-full">
+                  Instagram Login
+                </button>
+              </div>
+              <p class="text-xs text-gray-500 text-center">
+                Simulating various login flows from PDF.
+              </p>
+            </form>
+          </div>
+
+          <!-- Admin Login Tab -->
+          <div id="tab-admin-login" class="tab-content">
+            <p class="text-sm text-gray-400 mb-4">
+              Founder / Admin Login. Access to budgets and employee data.
+            </p>
+            <form class="space-y-3">
+              <input
+                type="text"
+                placeholder="Admin Username (Email/Mobile)"
+                class="form-input"
+              />
+              <input
+                type="password"
+                placeholder="Password"
+                class="form-input"
+              />
+              <input type="password" placeholder="Passkey" class="form-input" />
+              <div class="flex items-center justify-center space-x-3 pt-2">
+                <i
+                  data-lucide="fingerprint"
+                  class="w-10 h-10 text-gray-500"
+                ></i>
+                <span class="text-gray-500"
+                  >Scan Fingerprint... (Simulated)</span
+                >
+              </div>
+              <button
+                type="button"
+                id="admin-login-btn"
+                class="btn-primary w-full"
+              >
+                Secure Login
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Success Message -->
+        <div
+          id="registration-success"
+          class="hidden p-4 mt-4 bg-green-900 border border-green-700 rounded-lg text-center"
+        >
+          <p class="font-semibold text-green-300">
+            Registration Successful! Your Virtual ID Card 'CH-12345' has been
+            created and saved to our secure Indian Cloud Database.
+          </p>
+        </div>
+        <!-- Admin Success Message -->
+        <div
+          id="admin-login-success"
+          class="hidden p-4 mt-4 bg-blue-900 border border-blue-700 rounded-lg text-center"
+        >
+          <p class="font-semibold text-blue-300">
+            Admin Authentication Success. Accessing Secure Budget & Employee
+            Portal...
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Payment -->
+    <div id="payment-modal" class="modal">
+      <div class="modal-content">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-white">Upgrade to Pro</h2>
+          <button
+            id="close-payment-modal"
+            class="text-gray-400 hover:text-white"
+          >
+            &times;
+          </button>
+        </div>
+        <p class="text-gray-400 mb-6">
+          Choose your preferred payment method. All transactions are secured
+          with blockchain encryption.
+        </p>
+        <div class="space-y-4">
+          <button class="btn-primary w-full text-lg py-4">
+            Pay with
+            <span class="font-bold">The ChitraHarsha VPK Pay</span> (UPI)
+          </button>
+          <button class="btn-secondary w-full text-lg py-4">
+            Pay with <span class="font-bold">CHC</span> (ChitraHarsha Crypto)
+          </button>
+        </div>
+        <p class="text-xs text-gray-500 mt-4 text-center">
+          Also supports other currencies & crypto via our live conversion API.
+        </p>
+      </div>
+    </div>
+
+    <!-- Modal: Legal & Support -->
+    <div id="legal-modal" class="modal">
+      <div
+        class="modal-content max-w-2xl legal-content max-h-[80vh] overflow-y-auto"
+      >
+        <div
+          class="flex justify-between items-center mb-4 sticky top-0 bg-gray-900 py-2"
+        >
+          <h2 class="text-2xl font-bold text-white">Legal & Support</h2>
+          <button id="close-legal-modal" class="text-gray-400 hover:text-white">
+            &times;
+          </button>
+        </div>
+
+        <!-- Legal Tabs -->
+        <div class="border-b border-gray-700">
+          <nav class="flex -mb-px" aria-label="Tabs">
+            <button class="legal-tab legal-tab-active" data-tab="faq">
+              FAQs
+            </button>
+            <button class="legal-tab legal-tab-inactive" data-tab="privacy">
+              Privacy Policy
+            </button>
+            <button class="legal-tab legal-tab-inactive" data-tab="terms">
+              Terms & Conditions
+            </button>
+          </nav>
+        </div>
+
+        <!-- Legal Tab Content -->
+        <div class="mt-4">
+          <!-- FAQs Tab -->
+          <div id="legal-tab-faq" class="legal-tab-content active">
+            <h4>What is The ChitraHarsha Āgama?</h4>
+            <p>
+              The ChitraHarsha Āgama is a platform showcasing innovative,
+              all-rounder spy gadgets developed using sustainable green
+              resources. We are a "Made in India" initiative focused on hi-tech,
+              secure, and eco-friendly solutions.
+            </p>
+
+            <h4>Are your products compliant with Indian laws?</h4>
+            <p>
+              Absolutely. All our technologies and operations are designed to be
+              fully compliant with all current Indian Government rules,
+              regulations, acts, and policies. Our data is stored on secure,
+              government-based cloud infrastructure.
+            </p>
+
+            <h4>How is my data secured?</h4>
+            <p>
+              We use a multi-layered security approach, including high-level
+              blockchain encryption, Passkey authentication, continuous dark web
+              monitoring, and secure data storage on Indian cloud servers. Your
+              privacy and security are our top priority.
+            </p>
+
+            <h4>What is the "Virtual ID Card"?</h4>
+            <p>
+              The Virtual ID Card is your secure digital identity within the
+              ChitraHarshaVPK Ventures ecosystem. It is created upon
+              registration and used for all secure logins, job applications, and
+              employee access, protected by our blockchain system.
+            </p>
+          </div>
+
+          <!-- Privacy Policy Tab -->
+          <div id="legal-tab-privacy" class="legal-tab-content">
+            <h4>1. Data Collection</h4>
+            <p>
+              We collect information you provide during registration, such as
+              contact details, ID (Aadhaar/PAN), and bank details for
+              verification and creation of your Virtual ID Card. We also collect
+              data on your platform usage to improve our services.
+            </p>
+
+            <h4>2. Data Use</h4>
+            <p>
+              Your data is used to provide secure access to our platform,
+              process payments (via ChitraHarsha VPK Pay), facilitate job
+              applications, and communicate with you. All AI/ML models are
+              trained on anonymized data to protect user privacy.
+            </p>
+
+            <h4>3. Data Storage & Security</h4>
+            <p>
+              All user data is stored on secure, Indian Government-based cloud
+              servers. We employ quantum-level security, blockchain encryption,
+              and continuous monitoring for malware and phishing threats to
+              protect your data from unauthorized access.
+            </p>
+
+            <h4>4. Data Sharing</h4>
+            <p>
+              We do not sell your personal data. We may share information with
+              government authorities as required by Indian law and regulations.
+              All data sharing is logged and auditable via our internal
+              blockchain.
+            </p>
+          </div>
+
+          <!-- Terms & Conditions Tab -->
+          <div id="legal-tab-terms" class="legal-tab-content">
+            <h4>1. Acceptance of Terms</h4>
+            <p>
+              By registering for a Virtual ID Card and using The ChitraHarsha
+              Āgama platform, you agree to be bound by these Terms & Conditions
+              and our Privacy Policy, in full compliance with all applicable
+              Indian laws.
+            </p>
+
+            <h4>2. User Accounts & Virtual ID</h4>
+            <p>
+              You are responsible for maintaining the confidentiality of your
+              account, password, and Passkey. Your Virtual ID Card is
+              non-transferable and serves as your unique identifier for all
+              platform services.
+            </p>
+
+            <h4>3. Commercial Use & Freemium Model</h4>
+            <p>
+              Our platform operates on a freemium model. Access to certain "Pro"
+              features and commercial-use gadgets requires a subscription,
+              payable via "The ChitraHarsha VPK Pay" (UPI) or "CHC"
+              (ChitraHarsha Crypto).
+            </p>
+
+            <h4>4. Governing Law</h4>
+            <p>
+              These terms shall be governed by and construed in accordance with
+              the laws of India. Any disputes arising in connection with these
+              terms shall be subject to the exclusive jurisdiction of the courts
+              in India.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mount Lucide icons
+      lucide.createIcons();
+
+      // Modal Functionality
+      const loginBtn = document.getElementById("login-btn");
+      const registerJobBtn = document.getElementById("register-job-btn");
+      const loginModal = document.getElementById("login-modal");
+      const closeLoginModal = document.getElementById("close-login-modal");
+
+      const proBtn = document.getElementById("pro-btn");
+      const paymentModal = document.getElementById("payment-modal");
+      const closePaymentModal = document.getElementById("close-payment-modal");
+
+      const legalModal = document.getElementById("legal-modal");
+      const closeLegalModal = document.getElementById("close-legal-modal");
+      const faqLink = document.getElementById("faq-link");
+      const privacyLink = document.getElementById("privacy-link");
+      const termsLink = document.getElementById("terms-link");
+
+      const showModal = (modal) => (modal.style.display = "flex");
+      const hideModal = (modal) => (modal.style.display = "none");
+
+      loginBtn.addEventListener("click", () => showModal(loginModal));
+      registerJobBtn.addEventListener("click", () => {
+        showModal(loginModal);
+        // Switch to job role tab
+        switchTab(document.querySelector('.tab[data-tab="job-role"]'));
+      });
+      closeLoginModal.addEventListener("click", () => hideModal(loginModal));
+
+      proBtn.addEventListener("click", () => showModal(paymentModal));
+      closePaymentModal.addEventListener("click", () =>
+        hideModal(paymentModal)
+      );
+
+      // Legal Modal Triggers
+      const legalTabs = document.querySelectorAll(".legal-tab");
+      const legalTabContents = document.querySelectorAll(".legal-tab-content");
+
+      const switchLegalTab = (tabName) => {
+        legalTabs.forEach((tab) => {
+          if (tab.dataset.tab === tabName) {
+            tab.classList.add("legal-tab-active");
+            tab.classList.remove("legal-tab-inactive");
+          } else {
+            tab.classList.remove("legal-tab-active");
+            tab.classList.add("legal-tab-inactive");
+          }
+        });
+        legalTabContents.forEach((content) => {
+          if (content.id === `legal-tab-${tabName}`) {
+            content.classList.add("active");
+          } else {
+            content.classList.remove("active");
+          }
+        });
+      };
+
+      legalTabs.forEach((tab) => {
+        tab.addEventListener("click", () => switchLegalTab(tab.dataset.tab));
+      });
+
+      faqLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchLegalTab("faq");
+        showModal(legalModal);
+      });
+      privacyLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchLegalTab("privacy");
+        showModal(legalModal);
+      });
+      termsLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchLegalTab("terms");
+        showModal(legalModal);
+      });
+      closeLegalModal.addEventListener("click", () => hideModal(legalModal));
+
+      // Close modal on outside click
+      window.addEventListener("click", (e) => {
+        if (e.target === loginModal) hideModal(loginModal);
+        if (e.target === paymentModal) hideModal(paymentModal);
+        if (e.target === legalModal) hideModal(legalModal);
+      });
+
+      // Tab Switching Logic
+      const tabs = document.querySelectorAll(".tab");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      const switchTab = (clickedTab) => {
+        tabs.forEach((tab) => {
+          tab.classList.remove("tab-active");
+          tab.classList.add("tab-inactive");
+        });
+        clickedTab.classList.add("tab-active");
+        clickedTab.classList.remove("tab-inactive");
+
+        const tabName = clickedTab.dataset.tab;
+        tabContents.forEach((content) => {
+          if (content.id === `tab-${tabName}`) {
+            content.classList.add("active");
+          } else {
+            content.classList.remove("active");
+          }
+        });
+
+        // Hide success message on tab switch
+        document.getElementById("registration-success").classList.add("hidden");
+        document.getElementById("admin-login-success").classList.add("hidden");
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => switchTab(tab));
+      });
+
+      // Registration Success Message
+      document
+        .getElementById("register-btn-final")
+        .addEventListener("click", () => {
+          document
+            .getElementById("registration-success")
+            .classList.remove("hidden");
+          document
+            .getElementById("admin-login-success")
+            .classList.add("hidden");
+        });
+
+      // Admin Login Success Message
+      document
+        .getElementById("admin-login-btn")
+        .addEventListener("click", () => {
+          document
+            .getElementById("admin-login-success")
+            .classList.remove("hidden");
+          document
+            .getElementById("registration-success")
+            .classList.add("hidden");
+        });
+
+      // Mock AI Chat
+      const chatWindow = document.getElementById("chat-window");
+      const chatInput = document.getElementById("chat-input");
+      const chatSend = document.getElementById("chat-send");
+
+      chatSend.addEventListener("click", () => {
+        const userText = chatInput.value.trim();
+        if (userText) {
+          // Add user message
+          const userMessage = document.createElement("div");
+          userMessage.classList.add("flex", "justify-end");
+          userMessage.innerHTML = `
+                    <div class="bg-blue-600 rounded-lg p-3 max-w-xs">
+                        <p class="text-sm text-white">${userText}</p>
+                    </div>
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center font-bold text-sm ml-2">U</span>
+                `;
+          chatWindow.appendChild(userMessage);
+
+          // Mock AI response
+          const aiResponse = document.createElement("div");
+          aiResponse.classList.add("flex");
+          aiResponse.innerHTML = `
+                    <span class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-sm mr-2">AI</span>
+                    <div class="bg-gray-700 rounded-lg p-3 max-w-xs">
+                        <p class="text-sm">Thank you for your query about "${userText}". Our tech (built on Indian Cloud servers) is processing. The Kamala Drone uses a bio-composite chassis and an AI-NLP model compliant with Indian Govt. Act 20XX.</p>
+                    </div>
+                `;
+
+          setTimeout(() => {
+            chatWindow.appendChild(aiResponse);
+            chatWindow.scrollTop = chatWindow.scrollHeight; // Scroll to bottom
+          }, 1000);
+
+          chatInput.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>
